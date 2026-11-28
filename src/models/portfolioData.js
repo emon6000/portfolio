@@ -85,6 +85,84 @@ export const portfolioData = {
       githubUrl: 'https://github.com/emon6000/Pokedesk',
       liveUrl: 'https://pokedesk-eight.vercel.app/',
     },
+    {
+      id: 8,
+      title: 'It SMASH',
+      tech: 'React, Vite, Tailwind CSS, Node.js, Express, PostgreSQL, JWT, Multer',
+      description:
+        'A bilingual e-commerce storefront with product discovery, checkout, order tracking, and a secure admin dashboard.',
+      details:
+        'Built an English/Bangla storefront with product filtering and sorting, cart, wishlist, checkout, and order tracking by order number and phone. The JWT-secured admin panel manages products, orders, categories, reviews, and settings. Added Multer image uploads, Helmet, CORS, rate limiting, and dark/light mode.',
+      image:
+        'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&q=80&w=800&h=450',
+      githubUrl: 'https://github.com/emon6000/It_SMASH',
+      liveUrl: 'https://it-smash.vercel.app/',
+    },
+    {
+      id: 9,
+      title: 'CommuniCare',
+      tech: 'PHP, MySQL (PDO), Tailwind CSS, JavaScript',
+      description:
+        'A community platform for residents to report local infrastructure issues and coordinate their resolution.',
+      details:
+        'Created role-based workflows for residents, volunteers, and admins to report, verify, and resolve issues. Reports include photos and urgency levels, with community voting, admin task dispatch, and a volunteer points leaderboard. Uses session-based authentication, role-checking middleware, and prepared statements.',
+      image:
+        'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&q=80&w=800&h=450',
+      githubUrl: 'https://github.com/emon6000/CommuniCare',
+      liveUrl: '#',
+    },
+    {
+      id: 10,
+      title: 'English Coach',
+      tech: 'Python, FastAPI, faster-whisper, SQLite, Gemini, Groq, OpenRouter, Ollama',
+      description:
+        'A voice-first English assistant that transcribes speech, improves grammar, and suggests clearer wording.',
+      details:
+        'Built a local voice assistant using Whisper transcription and a multi-provider LLM fallback chain across Gemini, Groq, OpenRouter, and Ollama. Conversations are summarized into compact daily memories in SQLite for later recall.',
+      image:
+        'https://images.unsplash.com/photo-1455390582262-044cdea277a8?auto=format&fit=crop&q=80&w=800&h=450',
+      githubUrl: 'https://github.com/emon6000/English_Coach',
+      liveUrl: '#',
+    },
+    {
+      id: 11,
+      title: 'Book-Style Portfolio',
+      tech: 'HTML, CSS, JavaScript',
+      description:
+        'An interactive portfolio presented as a digital book with page-turning navigation.',
+      details:
+        'Created a lightweight, dependency-free portfolio book. Visitors can turn pages by clicking or tapping, using the arrow keys, or swiping on touch screens.',
+      image:
+        'https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&q=80&w=800&h=450',
+      githubUrl: 'https://github.com/emon6000/book_opening_portfolio',
+      liveUrl: '#',
+    },
+    {
+      id: 12,
+      title: 'AI Hackathon 2026 Portal',
+      tech: 'React, TypeScript, Tailwind CSS, Motion, PostgreSQL',
+      description:
+        'An event portal for AI Hackathon 2026, covering public information, team registration, judging, and administration.',
+      details:
+        'Built public event pages and workflows for team registration and portals, judge scoring, and admin operations including registration review, finalist management, and check-in. The project README notes that browser storage is currently used for frontend data and the local PostgreSQL database still needs to be connected before a live event.',
+      image:
+        'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=800&h=450',
+      githubUrl: 'https://github.com/emon6000/CoU-AI-Hackathon',
+      liveUrl: '#',
+    },
+    {
+      id: 13,
+      title: 'CSE Result Portal',
+      tech: 'PHP, MySQL, PDO',
+      description:
+        'A modular academic results portal for exploring course grades and student transcripts.',
+      details:
+        'Implemented public course and semester result browsing, student transcript lookup, and dynamic grade sheets that adapt to uploaded score columns. Role-based teacher and administrator areas support course assignments, grade uploads, publishing, and academic record management.',
+      image:
+        'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&q=80&w=800&h=450',
+      githubUrl: 'https://github.com/emon6000/ResultShowcase',
+      liveUrl: '#',
+    },
   ],
   competitiveProgramming: [
     {
