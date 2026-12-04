@@ -16,6 +16,7 @@
 }
 
 .hero-content {
+  position: relative;
   flex: 1;
   max-width: 600px;
 }
@@ -64,7 +65,7 @@
 }
 
 /* ==========================================
-   HERO IMAGE & PULSE ANIMATION
+   HERO IMAGE
    ========================================== */
 .hero-image-container {
   flex: 1;
@@ -80,39 +81,49 @@
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.05);
 
-  /* Initial Glow */
   box-shadow:
-    -20px 0 60px rgba(168, 85, 247, 0.15),
-    20px 0 60px rgba(59, 130, 246, 0.15);
+    -25px 0 80px rgba(168, 85, 247, 0.35),
+    25px 0 80px rgba(59, 130, 246, 0.35);
+}
 
-  /* 1-second pulse effect */
-  animation: pulse-glow 1s infinite ease-in-out;
-  transition: box-shadow 0.4s ease;
+.hero-content::after,
+.image-wrapper::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 25%, #727cf7 47%, #c49aff 50%, transparent 74%) 100% 0 / 300% 100%;
+  animation: hero-line-sweep 6s ease-in-out infinite;
+}
+
+.hero-content::after {
+  left: 0;
+  bottom: -7px;
+  width: min(100%, 25rem);
+}
+
+.image-wrapper::after {
+  inset-inline: 5%;
+  bottom: 2px;
+  animation-delay: -3s;
+}
+
+@keyframes hero-line-sweep {
+  0%, 15% { background-position-x: 100%; }
+  85%, 100% { background-position-x: 0%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-content::after, .image-wrapper::after {
+    animation: none;
+    background-position-x: 50%;
+  }
 }
 
 .profile-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: brightness(0.7) contrast(1.1) saturate(0.8);
-  /* Pulsing the brightness too */
-  animation: pulse-brightness 1s infinite ease-in-out;
-  transition: filter 0.5s ease;
-}
-
-.image-wrapper:hover,
-.image-wrapper:hover .profile-img {
-  animation-play-state: paused; /* Pause pulsing when user hovers */
-}
-
-.image-wrapper:hover {
-  box-shadow:
-    -25px 0 80px rgba(168, 85, 247, 0.35),
-    25px 0 80px rgba(59, 130, 246, 0.35);
-}
-
-.image-wrapper:hover .profile-img {
-  filter: brightness(0.9) contrast(1.2) saturate(1);
 }
 
 .neon-overlay {
@@ -132,33 +143,6 @@
 }
 
 /* ==========================================
-   ANIMATION KEYFRAMES
-   ========================================== */
-@keyframes pulse-glow {
-  0%,
-  100% {
-    box-shadow:
-      -15px 0 45px rgba(168, 85, 247, 0.15),
-      15px 0 45px rgba(59, 130, 246, 0.15);
-  }
-  50% {
-    box-shadow:
-      -25px 0 70px rgba(168, 85, 247, 0.3),
-      25px 0 70px rgba(59, 130, 246, 0.3);
-  }
-}
-
-@keyframes pulse-brightness {
-  0%,
-  100% {
-    filter: brightness(0.7) contrast(1.1);
-  }
-  50% {
-    filter: brightness(0.8) contrast(1.15);
-  }
-}
-
-/* ==========================================
    SECTIONS & CARDS
    ========================================== */
 .section-header {
@@ -175,6 +159,37 @@
 .section-subtitle {
   color: #888;
   font-size: 1.1rem;
+}
+
+.portfolio-documents {
+  max-width: 960px;
+  margin: 0 auto 8rem;
+}
+
+.presentation-card {
+  background: #101016;
+  border: 1px solid #373047;
+  border-radius: 16px;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+.presentation-card {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 3rem);
+}
+
+.presentation-card img { display: block; width: 100%; height: auto; }
+.presentation-card + .presentation-card { margin-top: 1.5rem; }
+.presentation-card h3 { font-size: clamp(1.25rem, 2vw, 1.7rem); line-height: 1.25; }
+.presentation-card p { margin: 1rem 0; line-height: 1.55; color: #c1bdcc; }
+.presentation-card .presentation-date { margin: 0 0 .75rem; color: #c8a3ff; font-family: 'Space Mono', monospace; }
+.document-link { color: #d6bcff; text-underline-offset: .25em; }
+.document-link:hover { color: white; }
+
+@media (max-width: 700px) {
+  .presentation-card { grid-template-columns: 1fr; }
 }
 
 /* ==========================================
@@ -439,7 +454,8 @@
   .hero-section {
     flex-direction: column-reverse;
     text-align: center;
-    gap: 1.5rem; /* Tighter gap */
+    /* Leave room for a tree between the stacked portrait and introduction. */
+    gap: 8rem;
     margin-top: 0; /* Align with top */
     min-height: auto;
   }
@@ -447,6 +463,10 @@
   .hero-content {
     max-width: 100%;
     margin-top: 1rem; /* Space under the image */
+  }
+
+  .home-container .section-header {
+    margin-bottom: 6rem;
   }
 
   /* Shrink the massive hero text */

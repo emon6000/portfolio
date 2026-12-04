@@ -2,6 +2,10 @@ import React, { useState } from "react";
 import { usePortfolio } from "../../controllers/usePortfolio";
 import ProjectCarousel from "../components/ProjectCarousel";
 import ProjectModal from "../components/ProjectModal";
+import certificateImage from "../../achievements/ICCAQI26391-print.png";
+import certificatePdf from "../../achievements/ICCAQI26391-print.PDF?url";
+import technovaImage from "../../achievements/technova certificate Abdullah Al Mahmud Emon.png";
+import technovaPdf from "../../achievements/technova certificate Abdullah Al Mahmud Emon.pdf?url";
 import { SiLeetcode, SiCodeforces } from "react-icons/si";
 import "./Home.css";
 
@@ -40,7 +44,7 @@ const Home = () => {
         setFormStatus("ERROR - TRY AGAIN");
         setTimeout(() => setFormStatus("SEND TRANSMISSION"), 3000);
       }
-    } catch (error) {
+    } catch {
       setFormStatus("ERROR - TRY AGAIN");
       setTimeout(() => setFormStatus("SEND TRANSMISSION"), 3000);
     }
@@ -72,10 +76,9 @@ const Home = () => {
           </h1>
 
           <p className="hero-description">
-            Learning New technologies and exploring the world . I am a
-            passionate web developer. My journey in web development has been
-            fueled by a love for problem-solving and a desire to bring
-            innovative ideas to life on the web.
+            I am a CSE undergraduate at Comilla University. I build full-stack web
+            applications with React, Node.js, and PostgreSQL. I also presented
+            TRACE, a research project on grading handwritten programming exams.
           </p>
         </div>
 
@@ -93,7 +96,6 @@ const Home = () => {
       <section className="projects-section">
         <div className="section-header">
           <h2 className="section-number">/ MY PROJECTS</h2>
-          <p className="section-subtitle">!!</p>
         </div>
 
         {/* Dynamic View Toggle: Carousel vs List View */}
@@ -168,13 +170,44 @@ const Home = () => {
               </div>
               <p className="cp-handle">@{profile.handle}</p>
               <div className="cp-divider"></div>
+              {profile.highestRank && <p className="cp-stats">Highest rank: <strong>{profile.highestRank}</strong></p>}
               <p className="cp-stats">{profile.stats}</p>
               <div className="cp-focus">
-                <span>Focus:</span> {profile.focusTopics}
+                {profile.achievement || <><span>Focus:</span> {profile.focusTopics}</>}
               </div>
             </a>
           ))}
         </div>
+      </section>
+
+      <section className="portfolio-documents" aria-labelledby="achievements">
+        <div className="section-header">
+          <h2 id="achievements" className="section-number">/ ACHIEVEMENTS</h2>
+        </div>
+        <article className="presentation-card">
+          <a href={certificatePdf} aria-label="Open the ICCAQI presentation certificate (PDF)">
+            <img width="1829" height="1288" loading="lazy" src={certificateImage}
+              alt="ICCAQI 2026 presentation certificate awarded to Abdullah Al Mahmud Emon" />
+          </a>
+          <div>
+            <p className="presentation-date">ICCAQI 2026 · 25–26 November</p>
+            <h3>Grading What Students Actually Wrote: TRACE, a Local AI-Based Automated Grader for Handwritten Programming Exam Scripts</h3>
+            <p>I presented this paper at the International Conference on Computing, AI, Quantum Intelligence and Future Technologies.</p>
+            <a className="document-link" href={certificatePdf}>View certificate (PDF)</a>
+          </div>
+        </article>
+        <article className="presentation-card">
+          <a href={technovaPdf} aria-label="Open the CoU AI Hackathon organizer certificate (PDF)">
+            <img width="1642" height="1148" loading="lazy" src={technovaImage}
+              alt="Certificate of Appreciation awarded to Abdullah Al Mahmud Emon as an organizer" />
+          </a>
+          <div>
+            <p className="presentation-date">CoU Technova · 24 November 2026</p>
+            <h3>CoU AI Hackathon organizer</h3>
+            <p>I received a Certificate of Appreciation for my contribution and leadership as an organizer of the hackathon at Comilla University.</p>
+            <a className="document-link" href={technovaPdf}>View certificate (PDF)</a>
+          </div>
+        </article>
       </section>
 
       {/* 03 // SKILLS SECTION */}

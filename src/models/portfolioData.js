@@ -36,8 +36,18 @@ export const portfolioData = {
         'Engineered a full-stack platform matching users traveling the same path within a dynamic spatial radius and a ±12-hour departure window. The backend leverages PostgreSQL and the PostGIS extension for rapid geographic coordinate calculations. Focused heavily on trust and security, the system implements OTP identity verification, strict privacy toggles (including women-only matching filters), and real-time private chat integration.',
       image:
         'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&q=80&w=800&h=450',
-      githubUrl: '#',
+      githubUrl: 'https://github.com/emon6000/pothik-bondhu-remastered',
       liveUrl: 'https://pothik-bondhu-remastered.onrender.com/',
+    },
+    {
+      id: 14,
+      title: 'Pothik Bondhu Hajj & Umrah Agency',
+      tech: 'React, Express, PostgreSQL, i18next',
+      description: 'A Bengali and English portal for exploring pilgrimage packages and registering for Hajj and Umrah.',
+      details: 'Pilgrims can browse packages, review visa requirements, pre-register, and track their registration. Agency staff have a separate administration dashboard.',
+      image: '/assets/projects/hajj-umrah-agency.webp',
+      githubUrl: 'https://github.com/emon6000/PothikBondhuHajj_UmrahAgency',
+      liveUrl: 'https://pothik-bondhu-hajj-umrah-agency.vercel.app/',
     },
     {
       id: 4,
@@ -54,10 +64,10 @@ export const portfolioData = {
     },
     {
       id: 5,
-      title: 'ema-john-react',
+      title: 'Ema-John Storefront',
       tech: 'React',
-      description: 'Simple frontend react project',
-      details: 'Made with REACT',
+      description: 'A shopping interface built with React.',
+      details: 'I built Ema-John as a frontend project to practice organizing a storefront into React components.',
       image:
         'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&q=80&w=800&h=450',
       githubUrl: 'https://github.com/emon6000/emajohn-react',
@@ -65,10 +75,10 @@ export const portfolioData = {
     },
     {
       id: 6,
-      title: ' Rest API for countires',
+      title: 'REST Countries Explorer',
       tech: 'React',
-      description: 'Simple frontend react project',
-      details: 'Made with REACT',
+      description: 'A React interface for browsing country data from the REST Countries API.',
+      details: 'I used the REST Countries API to bring country records into a React interface.',
       image:
         'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&q=80&w=800&h=450',
       githubUrl: 'https://github.com/emon6000/restcountries',
@@ -76,10 +86,10 @@ export const portfolioData = {
     },
     {
       id: 7,
-      title: 'PokeAPI Uses',
+      title: 'PokéDesk',
       tech: 'React',
-      description: 'Simple frontend react project',
-      details: "PokeDesk Tracker ⚡️A responsive React application that interfaces with the PokeAPI https : //pokeapi.co/ to browse, search, and catalog your favorite Pokémon.🚀 Features Dynamic Listing:   Fetches and displays Pokémon data in real-time.Detailed Views:   In-depth stats, types, and abilities for every Pokémon.Favorites System:   Save your preferred Pokémon to a personalized list.Persistent Storage: Uses Local Storage to ensure your favorites survive page refreshes",
+      description: 'Browse Pokémon, compare their stats, and keep a list of favorites.',
+      details: 'I used PokéAPI for types, abilities, and stats. Favorites are saved in local storage so the collection survives a refresh.',
       image :
         'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&q=80&w=800&h=450',
       githubUrl: 'https://github.com/emon6000/Pokedesk',
@@ -133,21 +143,8 @@ export const portfolioData = {
       details:
         'Created a lightweight, dependency-free portfolio book. Visitors can turn pages by clicking or tapping, using the arrow keys, or swiping on touch screens.',
       image:
-        'https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&q=80&w=800&h=450',
+        '/assets/projects/portfolio-book.webp',
       githubUrl: 'https://github.com/emon6000/book_opening_portfolio',
-      liveUrl: '#',
-    },
-    {
-      id: 12,
-      title: 'AI Hackathon 2026 Portal',
-      tech: 'React, TypeScript, Tailwind CSS, Motion, PostgreSQL',
-      description:
-        'An event portal for AI Hackathon 2026, covering public information, team registration, judging, and administration.',
-      details:
-        'Built public event pages and workflows for team registration and portals, judge scoring, and admin operations including registration review, finalist management, and check-in. The project README notes that browser storage is currently used for frontend data and the local PostgreSQL database still needs to be connected before a live event.',
-      image:
-        'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=800&h=450',
-      githubUrl: 'https://github.com/emon6000/CoU-AI-Hackathon',
       liveUrl: '#',
     },
     {
@@ -162,6 +159,19 @@ export const portfolioData = {
         'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&q=80&w=800&h=450',
       githubUrl: 'https://github.com/emon6000/ResultShowcase',
       liveUrl: '#',
+    },
+    {
+      id: 12,
+      title: 'AI Hackathon 2026 Portal',
+      tech: 'React, TypeScript, Tailwind CSS, Motion, PostgreSQL',
+      description:
+        'An event portal for AI Hackathon 2026, covering public information, team registration, judging, and administration.',
+      details:
+        'I built the registration flow, team submissions, judge scoring, and organizer check-in for Comilla University’s AI Hackathon. The demo saves entries in the browser. A PostgreSQL database is set up locally for development.',
+      image:
+        '/assets/projects/hackathon-portal.webp',
+      githubUrl: 'https://github.com/emon6000/CoU-AI-Hackathon',
+      liveUrl: 'https://couaihackathon.vercel.app/',
     },
   ],
   competitiveProgramming: [
@@ -178,8 +188,9 @@ export const portfolioData = {
       id: 2,
       platform: 'Codeforces',
       handle: 'ABDEM0N6377',
-      stats: 'Left',
-      focusTopics: '500+ Problems',
+      highestRank: 'Pupil',
+      stats: 'Previously active',
+      achievement: '500+ problems solved',
       link: 'https://codeforces.com/profile/ABDEM0N6377',
       color: '#1f8acb', // Official Codeforces Blue
     },

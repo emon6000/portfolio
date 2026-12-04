@@ -1,16 +1,34 @@
-# React + Vite
+﻿# Abdullah Al Mahmud Emon | Developer portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React and Vite portfolio featuring my web projects, competitive programming profiles, and research at Comilla University.
 
-Currently, two official plugins are available:
+![Homepage with my introduction, portrait, and animated algorithm diagrams](docs/portfolio-preview.webp)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Explore the portfolio
 
-## React Compiler
+- **Projects** opens with the Interactive React Map. Browse the carousel or switch to the full list for implementation details, screenshots, repositories, and demos.
+- **Problem Solving and Achievements** includes my Codeforces peak rank, TRACE conference presentation, and hackathon organizer certificate.
+- **Archives** collects places I have visited and personal interests. The header links to my CV throughout the site.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Run locally
 
-## Expanding the ESLint configuration
+Install dependencies and start the Vite development server from the repository root.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```sh
+npm ci
+npm run dev
+```
+
+Run the checks and preview the production build locally.
+
+```sh
+npm run lint
+npm run build
+npm run preview
+```
+
+## Update content
+
+Edit project entries and competitive programming profiles in [portfolioData.js](src/models/portfolioData.js). Set each project's `githubUrl` and `liveUrl` to its repository and demo. Use `#` as a placeholder until a link is available.
+
+The CV uses the PDF in [src/files](src/files). To point the header to a shared CV, set `VITE_CV_URL` before building. Certificate PDFs and their previews live in [src/achievements](src/achievements).

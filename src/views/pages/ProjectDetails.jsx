@@ -1,5 +1,5 @@
 import React from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { Link, useParams, useNavigate } from 'react-router-dom';
 import { usePortfolio } from '../../controllers/usePortfolio';
 import './ProjectDetails.css';
 
@@ -10,7 +10,7 @@ const ProjectDetails = () => {
   
   const project = getProjectById(id);
 
-  if (!project) return <div className="loading">Loading project...</div>;
+  if (!project) return <div className="project-details-container"><h1>Project not found</h1><Link to="/">Return home</Link></div>;
 
   return (
     <div className="project-details-container">
@@ -29,8 +29,8 @@ const ProjectDetails = () => {
         <p className="project-full-desc">{project.details}</p>
         
         <div className="project-links">
-          <a href={project.githubUrl} target="_blank" rel="noreferrer" className="btn btn-primary">VIEW ON GITHUB</a>
-          <a href={project.liveUrl} target="_blank" rel="noreferrer" className="btn btn-secondary">LIVE DEMO</a>
+          <a href={project.githubUrl || '#'} target="_blank" rel="noreferrer" className="btn btn-primary">VIEW ON GITHUB</a>
+          <a href={project.liveUrl || '#'} target="_blank" rel="noreferrer" className="btn btn-secondary">LIVE DEMO</a>
         </div>
       </div>
     </div>

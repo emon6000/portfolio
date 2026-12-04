@@ -1,15 +1,18 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
-import { FaGithub, FaLinkedin } from 'react-icons/fa6';
+import { FaArrowRightLong, FaGithub, FaLinkedin } from 'react-icons/fa6';
 import Home from './views/pages/Home';
 import Archives from './views/pages/Archives';
 import ProjectDetails from './views/pages/ProjectDetails';
 import Footer from './views/components/Footer';
+import CodeBackground from './views/components/CodeBackground';
+import cvPdf from './files/Abdullah_Al_Mahmud_Emon_Resume.pdf?url';
 
 function App() {
   return (
     <Router>
       <div className="app-container">
+        <CodeBackground />
         
         {/* Top Navbar */}
         <nav className="global-nav">
@@ -23,6 +26,9 @@ function App() {
             </a>
             <a href="https://www.linkedin.com/in/abdem0n/" target="_blank" rel="noopener noreferrer" className="nav-icon-link">
               <FaLinkedin className="nav-icon" /> LINKEDIN
+            </a>
+            <a className="nav-icon-link nav-cv" href={import.meta.env.VITE_CV_URL || cvPdf} target="_blank" rel="noopener noreferrer">
+              <FaArrowRightLong className="cv-arrow" aria-hidden="true" /> CV
             </a>
           </div>
         </nav>

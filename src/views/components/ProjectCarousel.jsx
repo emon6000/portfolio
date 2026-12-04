@@ -1,18 +1,32 @@
-import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState, useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import './ProjectCarousel.css';
 
 const ProjectCarousel = ({ projects }) => {
   const [activeIndex, setActiveIndex] = useState(0);
-  const navigate = useNavigate();
+  const wrapper = useRef(null);
 
-  // Auto-rotate every 2 seconds
   useEffect(() => {
-    if (!projects || projects.length === 0) return;
-    const interval = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % projects.length);
-    }, 2000);
-    return () => clearInterval(interval);
+    if (!projects || projects.length < 2) return;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let timer;
+    function sync() {
+      clearInterval(timer);
+      if (motion.matches || document.hidden) return;
+      timer = setInterval(() => {
+        if (!wrapper.current?.matches(':hover, :focus-within')) {
+          setActiveIndex(prev => (prev + 1) % projects.length);
+        }
+      }, 3000);
+    }
+    sync();
+    motion.addEventListener('change', sync);
+    document.addEventListener('visibilitychange', sync);
+    return () => {
+      clearInterval(timer);
+      motion.removeEventListener('change', sync);
+      document.removeEventListener('visibilitychange', sync);
+    };
   }, [projects]);
 
   if (!projects || projects.length === 0) return null;
@@ -21,8 +35,8 @@ const ProjectCarousel = ({ projects }) => {
   const prevProject = () => setActiveIndex((prev) => (prev - 1 + projects.length) % projects.length);
 
   return (
-    <div className="carousel-wrapper">
-      <button className="nav-button prev-button" onClick={prevProject}>&#8249;</button>
+    <div ref={wrapper} className="carousel-wrapper" role="region" aria-label="Featured projects">
+      <button className="nav-button prev-button" aria-label="Previous project" onClick={prevProject}>&#8249;</button>
       
       <div className="carousel-3d-scene">
         {projects.map((project, index) => {
@@ -37,21 +51,21 @@ const ProjectCarousel = ({ projects }) => {
           else cardClass += ' hidden';
 
           return (
-            <div key={project.id} className={cardClass}>
+            <div key={project.id} className={cardClass} inert={offset !== 0}>
               <div className="card-top-tag">{project.tech.split(',')[0]}</div>
               <h3 className="card-title">{project.title}</h3>
               <p className="card-desc">{project.description}</p>
               
-              <div className="card-footer" onClick={() => navigate(`/project/${project.id}`)}>
+              <Link className="card-footer" to={`/project/${project.id}`} aria-label={`Explore ${project.title}`}>
                 <span className="explore-text">EXPLORE</span>
                 <div className="explore-icon">&#8594;</div>
-              </div>
+              </Link>
             </div>
           );
         })}
       </div>
 
-      <button className="nav-button next-button" onClick={nextProject}>&#8250;</button>
+      <button className="nav-button next-button" aria-label="Next project" onClick={nextProject}>&#8250;</button>
     </div>
   );
 };

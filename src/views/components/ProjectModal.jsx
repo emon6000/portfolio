@@ -10,7 +10,7 @@ const ProjectModal = ({ project, onClose }) => {
   return (
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-        <button className="close-modal-btn" onClick={onClose}>✕</button>
+        <button className="close-modal-btn" aria-label="Close project" onClick={onClose}>✕</button>
         
         {/* Screenshot / Image Section */}
         <div className="modal-image-container">
@@ -36,10 +36,10 @@ const ProjectModal = ({ project, onClose }) => {
           </div>
 
           <div className="modal-actions">
-            <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="action-btn outline-btn">
+            <a href={project.githubUrl || '#'} target="_blank" rel="noopener noreferrer" className="action-btn outline-btn">
               GITHUB REPO
             </a>
-            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="action-btn solid-btn">
+            <a href={project.liveUrl || '#'} target="_blank" rel="noopener noreferrer" className="action-btn solid-btn">
               LIVE DEPLOYMENT
             </a>
           </div>
