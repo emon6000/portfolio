@@ -6,6 +6,10 @@ import certificateImage from "../../achievements/ICCAQI26391-print.png";
 import certificatePdf from "../../achievements/ICCAQI26391-print.PDF?url";
 import technovaImage from "../../achievements/technova certificate Abdullah Al Mahmud Emon.png";
 import technovaPdf from "../../achievements/technova certificate Abdullah Al Mahmud Emon.pdf?url";
+import showcaseAward from "../../achievements/2ND Place - TRACE.png";
+import showcaseAwardPdf from "../../achievements/2ND Place - TRACE.pdf?url";
+import showcaseParticipation from "../../achievements/PROJECT SHOWCASE PERTICIPATION Abdullah Al Mahmud Emon.png";
+import showcaseParticipationPdf from "../../achievements/PROJECT SHOWCASE PERTICIPATION Abdullah Al Mahmud Emon.pdf?url";
 import { SiLeetcode, SiCodeforces } from "react-icons/si";
 import "./Home.css";
 
@@ -207,6 +211,21 @@ const Home = () => {
             <p>I received a Certificate of Appreciation for my contribution and leadership as an organizer of the hackathon at Comilla University.</p>
             <a className="document-link" href={technovaPdf}>View certificate (PDF)</a>
           </div>
+        </article>
+        <article className="presentation-card showcase-card">
+          <div className="showcase-summary">
+            <p className="presentation-date">CoU Technova · 23 November 2026</p>
+            <h3>TRACE earned second place in the Project Showcase Competition</h3>
+            <p>Mahedi Hasan Chowdhury and I presented TRACE at Comilla University’s Faculty of Engineering.</p>
+          </div>
+          <a className="document-link" href={showcaseAwardPdf}>
+            <img width="1642" height="1148" loading="lazy" src={showcaseAward} alt="" />
+            Second-place team certificate (PDF)
+          </a>
+          <a className="document-link" href={showcaseParticipationPdf}>
+            <img width="1642" height="1148" loading="lazy" src={showcaseParticipation} alt="" />
+            My participation certificate (PDF)
+          </a>
         </article>
       </section>
 

@@ -182,6 +182,10 @@
 
 .presentation-card img { display: block; width: 100%; height: auto; }
 .presentation-card + .presentation-card { margin-top: 1.5rem; }
+.presentation-card.showcase-card { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); align-items: start; }
+.showcase-summary { grid-column: 1 / -1; }
+.showcase-summary p:last-child { margin-bottom: 0; }
+.showcase-card img { margin-bottom: .75rem; }
 .presentation-card h3 { font-size: clamp(1.25rem, 2vw, 1.7rem); line-height: 1.25; }
 .presentation-card p { margin: 1rem 0; line-height: 1.55; color: #c1bdcc; }
 .presentation-card .presentation-date { margin: 0 0 .75rem; color: #c8a3ff; font-family: 'Space Mono', monospace; }
